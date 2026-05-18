@@ -7,5 +7,10 @@ export default defineNuxtConfig({
 	css: ["~/assets/css/main.css"],
 	supabase: {
 		redirect: false, // disable auto redirect
+	},
+	app: {
+		head: {
+			link: [{ rel: 'icon', type: 'image/png', href: '/icon.png' }]
+		}
 	}
 })

@@ -69,23 +69,32 @@ const submitLead = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center px-4">
-    <UCard class="w-full max-w-md">
+  <div class="w-full max-w-md mx-auto">
+    <UCard class="w-full bg-slate-900/50 backdrop-blur-sm border-slate-800 shadow-2xl rounded-2xl" :ui="{ header: { padding: 'px-6 py-6 sm:px-8' }, body: { padding: 'px-6 py-6 sm:px-8' } }">
       <template #header>
-        <h2 class="text-xl font-bold text-center">Submit a Lead</h2>
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center mb-4">
+            <img src="/icon.png" alt="Lead Automation" class="w-16 h-16 rounded-2xl border-2 border-indigo-500/20 shadow-lg shadow-indigo-500/10" />
+          </div>
+          <h2 class="text-2xl font-extrabold tracking-tight bg-gradient-to-br from-white to-slate-400 bg-clip-text text-transparent">
+            Submit a Lead
+          </h2>
+          <p class="text-slate-400 text-sm mt-2">Automate your CRM data entry</p>
+        </div>
       </template>
 
       <UForm
         :schema="schema"
         :state="state"
         @submit="submitLead"
-        class="space-y-4"
+        class="space-y-5"
       >
         <UFormField label="Name">
           <UInput
             class="w-full"
             v-model="state.name"
             placeholder="Enter your name"
+            :ui="{ base: 'bg-slate-950 border-slate-800 text-slate-200 focus:ring-indigo-500' }"
           />
         </UFormField>
 
@@ -95,6 +104,7 @@ const submitLead = async () => {
             v-model="state.email"
             type="email"
             placeholder="Enter your email"
+            :ui="{ base: 'bg-slate-950 border-slate-800 text-slate-200 focus:ring-indigo-500' }"
           />
         </UFormField>
 
@@ -103,10 +113,19 @@ const submitLead = async () => {
             class="w-full"
             v-model="state.message"
             placeholder="Describe your request..."
+            :rows="4"
+            :ui="{ base: 'bg-slate-950 border-slate-800 text-slate-200 focus:ring-indigo-500' }"
           />
         </UFormField>
 
-        <UButton type="submit" block :loading="loading"> Submit Lead </UButton>
+        <UButton 
+          type="submit" 
+          block 
+          :loading="loading"
+          class="mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition-colors"
+        >
+          Submit Lead
+        </UButton>
       </UForm>
     </UCard>
   </div>
